@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jobify - Home</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background-color: #f5f7fa;
+            color: #1a1a1a;
+        }
+        nav {
+            background-color: black;
+            padding: 15px;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 20px;
+            font-weight: 600;
+            font-size: 15px;
+        }
+        nav a:hover {
+            color: #a8b4c3;
+        }
+        .hero {
+            background-color: #e3e8ee;
+            padding: 100px 20px;
+            text-align: center;
+            border-bottom: 1px solid #d1d9e0;
+        }
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            letter-spacing: -1px;
+        }
+        .hero p {
+            font-size: 1.2rem;
+            color: #555;
+            max-width: 600px;
+            margin: 0 auto 40px auto;
+            line-height: 1.6;
+        }
+        .cta-button {
+            display: inline-block;
+            background-color: black;
+            color: white;
+            padding: 18px 40px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 18px;
+            transition: transform 0.2s, background-color 0.2s;
+        }
+        .cta-button:hover {
+            background-color: #333;
+            transform: translateY(-2px);
+        }
+        .stats-container {
+            max-width: 1000px;
+            margin: -50px auto 50px auto;
+            display: flex;
+            gap: 20px;
+            padding: 0 20px;
+        }
+        .stat-card {
+            background: white;
+            flex: 1;
+            padding: 30px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            border: 1px solid #e0e0e0;
+        }
+        .stat-card h2 {
+            margin: 0;
+            font-size: 28px;
+            color: #2d1b9e; 
+        }
+        .stat-card p {
+            margin: 10px 0 0 0;
+            color: #666;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        
+        .sectors-section {
+            max-width: 1100px;
+            margin: 80px auto;
+            padding: 0 20px;
+            text-align: center;
+        }
+        .sectors-section h2 {
+            font-size: 2.2rem;
+            margin-bottom: 40px;
+        }
+        .sectors-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        .sector-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+            text-align: left;
+        }
+        .sector-card:hover {
+            transform: translateY(-5px);
+        }
+        .sector-card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+        .sector-info {
+            padding: 20px;
+        }
+        .sector-info h3 {
+            margin-top: 0;
+            font-size: 1.2rem;
+            color: #2d1b9e;
+        }
+        .sector-info p {
+            font-size: 0.95rem;
+            color: #555;
+            line-height: 1.5;
+        }
+
+        .main-footer {
+            background-color: black;
+            color: #ccc;
+            padding: 60px 40px 20px 40px;
+            margin-top: 50px;
+        }
+        .footer-content {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 40px;
+        }
+        .footer-section {
+            flex: 1;
+            min-width: 200px;
+        }
+        .footer-section h4 {
+            color: #a8b4c3;
+            margin-bottom: 20px;
+            font-size: 18px;
+        }
+        .footer-section a {
+            display: block;
+            color: #ccc;
+            text-decoration: none;
+            margin-bottom: 12px;
+            font-size: 14px;
+        }
+        .footer-section a:hover {
+            color: white;
+            text-decoration: underline;
+        }
+        .footer-bottom {
+            width: 100%;
+            text-align: center;
+            border-top: 1px solid #333;
+            margin-top: 40px;
+            padding-top: 20px;
+            font-size: 13px;
+            color: #777;
+        }
+        @media (max-width: 768px) {
+            .stats-container {
+                flex-direction: column;
+                margin-top: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <a href="#">Home</a>
+    <a href="find job.html">Find Jobs</a>
+    <a href="pj.html">Post Job</a>
+    <a href="contact.html">Contact</a>
+</nav>
+
+<section class="hero">
+    <h1>Find Your Next Big Opportunity</h1>
+    <p>The #1 job board for professionals in Addis Ababa. Discover roles in Tech, Finance, Healthcare, and more.</p>
+    <a href="find job.html" class="cta-button">Browse For Jobs</a>
+</section>
+
+<div class="stats-container">
+    <div class="stat-card">
+        <h2>4M+</h2>
+        <p>Population</p>
+    </div>
+    <div class="stat-card">
+        <h2>+1200</h2>
+        <p>Partner Companies</p>
+    </div>
+    <div class="stat-card">
+        <h2>500+</h2>
+        <p>New Jobs Weekly</p>
+    </div>
+</div>
+
+<section class="sectors-section">
+    <h2>Top Hiring Sectors in Addis Ababa</h2>
+    <div class="sectors-grid">
+        <div class="sector-card">
+            <img src="https://images.unsplash.com/photo-1501167786227-4cba60f6d58f?auto=format&fit=crop&w=400" alt="Banking Sector">
+            <div class="sector-info">
+                <h3>Banking & Finance</h3>
+                <p>A high-growth sector following the launch of the Ethiopian Securities Exchange. Top employers include Dashen Bank and Bunna Bank.</p>
+            </div>
+        </div>
+
+        <div class="sector-card">
+            <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=400" alt="Tech Sector">
+            <div class="sector-info">
+                <h3>Tech & Telecom</h3> 
+                <p>Liberalization is driving jobs in software engineering, ICT, and data analysis.</p> 
+            </div>
+        </div>
+
+        <div class="sector-card">
+            <img src="https://images.unsplash.com/photo-1532629345422-7515f3d16bb6?auto=format&fit=crop&w=400" alt="NGOs">
+            <div class="sector-info">
+                <h3>NGOs & Diplomatic</h3> 
+                <p>As the diplomatic hub of Africa, Addis Ababa offers major roles in the African Union, UN agencies, and international NGOs.</p> 
+            </div>
+        </div>
+
+        <div class="sector-card">
+            <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=400" alt="Manufacturing">
+            <div class="sector-info">
+                <h3>Manufacturing & FMCG</h3> 
+                <p>Focusing on textiles, leather, and food processing with active hiring in local industrial parks.</p> 
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer class="main-footer">
+    <div class="footer-content">
+        <div class="footer-section">
+            <h4>Jobify</h4>
+            <p>Connecting talent with companies.</p>
+        </div>
+        
+        <div class="footer-section">
+            <h4>Social Media</h4>
+            <a href="https://www.linkedin.com">LinkedIn</a>
+            <a href="#">Instagram</a>
+            <a href="#">X (Twitter)</a>
+        </div>
+
+        <div class="footer-section">
+            <h4>Support</h4>
+            <a href="contact.html">Contact</a>
+            <a href="terms of use.html">Terms of Use</a>
+            <a href="about.html">About us</a>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        &copy; 2026 Jobify Inc. Built for Addis Ababa. 
+    </div>
+</footer>
+
+</body>
+</html>

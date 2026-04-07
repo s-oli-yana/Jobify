@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Jobify - Post a Job</title>
+
+<style>
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background-color: #f5f7fa;
+    color: black;
+}
+
+header {
+    background-color: #e3e8ee;
+    color: black;
+    padding: 25px;
+    text-align: center;
+}
+
+nav {
+    background-color: black;
+    padding: 12px;
+    text-align: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 18px;
+    font-weight: 600;
+}
+
+nav a:hover {
+    color: #a8b4c3;
+}
+
+.form-container {
+    max-width: 600px;
+    margin: 40px auto;
+    background: white;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+input, textarea, select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box; 
+    font-family: Arial, sans-serif;
+}
+
+button {
+    background-color: black;
+    color: white;
+    padding: 15px 25px;
+    border: none;
+    border-radius: 4px;
+    font-weight: 600;
+    cursor: pointer;
+    width: 100%;
+}
+
+button:hover {
+    background-color: #333;
+}
+        .main-footer {
+            background-color: black;
+            color: #ccc;
+            padding: 60px 40px 20px 40px;
+            margin-top: 50px;
+        }
+
+        .footer-content {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 40px;
+        }
+
+        .footer-section {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .footer-section h4 {
+            color: #a8b4c3;
+            margin-bottom: 20px;
+            font-size: 18px;
+        }
+
+        .footer-section a {
+            display: block;
+            color: #ccc;
+            text-decoration: none;
+            margin-bottom: 12px;
+            font-size: 14px;
+        }
+
+        .footer-section a:hover {
+            color: white;
+            text-decoration: underline;
+        }
+
+        .footer-bottom {
+            width: 100%;
+            text-align: center;
+            border-top: 1px solid #333;
+            margin-top: 40px;
+            padding-top: 20px;
+            font-size: 13px;
+            color: #777;
+        }
+
+        @media (max-width: 768px) {
+            .stats-container {
+                flex-direction: column;
+                margin-top: 20px;
+            }
+            .hero h1 { font-size: 2.2rem; }
+        }
+</style>
+
+</head>
+
+<body>
+
+<header>
+    <h1>Jobify</h1>
+    <p>Find opportunities that match your skills</p>
+</header>
+
+<nav>
+    <ul>
+    <a href="index.html">Home</a>
+    <a href="find job.html">Find Jobs</a>
+    <a href="#">Post Job</a>
+    <a href="contact.html">Contact</a>
+</ul>
+</nav>
+
+<div class="form-container">
+    <h2 style="text-align:center;"> Post a New Job</h2>
+    <br>
+    <form action="submit job.html" method="GET">
+        <div class="form-group">
+            <label for="job-title">What are you hiring for?</label>
+            <input type="text" id="job-title" placeholder="Job Title" required>
+            <br>
+            <br>
+             <input type="text" id="Company name" placeholder="Company Name" required>
+        </div>
+        <div class="form-group">
+            <label for="job-title">Where is the job located?</label>
+             <input type="text" id="location" placeholder="location of Company" required>
+             <br>
+         </div>
+        <div class="form-group">
+            <label for="category">Category</label>
+            <select id="category">
+                <option>Part Time</option>
+                <option>Full Time</option>
+            </select>
+            <br>
+        </div>
+           <div class="form-group">
+            <label for="category">How does the job pay?</label>
+            <select id="category">
+                <option>Salary</option>
+                <option>Hourly</option>
+                <option>Other</option>
+            </select>
+        </div>
+          <div class="form-group">
+            <label for="job-title">Where is the yearly salary?</label>
+             <input type="text" id="yearly salarys" placeholder="Yearly Salary" required>
+             <br>
+        </div>
+        <div class="form-group">
+            <label for="description">Job Description</label>
+            <textarea id="description" rows="5" placeholder="Describe the role and requirements..." required></textarea>
+        </div>
+        <button type="submit">Post Job</button>
+    </form>
+</div>
+
+<footer class="main-footer">
+    <div class="footer-content">
+        <div class="footer-section">
+            <h4>Jobify</h4>
+            <p>Connecting talent with companies.</p>
+        </div>
+        
+        <div class="footer-section">
+            <h4>Social Media</h4>
+            <a href="#">Instagram</a>
+            <a href="#">X (Twitter)</a>
+            <a href="#">LinkedIn</a>
+        </div>
+
+        <div class="footer-section">
+            <h4>Support</h4>
+            <a href="contact.html">Contact</a>
+            <a href="terms of use.html">Terms of Use</a>
+            <a href="about.html">About us</a>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        &copy; 2026 Jobify Inc. Built for Addis Ababa.
+    </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jobify - Search Results</title>
+    <style>
+       body {
+         font-family: Arial, sans-serif;
+         margin: 0;
+         background-color: #f5f7fa;
+         color: black;
+       }
+
+       header {
+         background-color: #e3e8ee;
+         color: black;
+         padding: 25px;
+        text-align: center;
+       }
+
+       nav {
+          background-color: black;
+          padding: 12px;
+          text-align: center;
+          position: sticky;
+          top: 0;
+          z-index: 100;
+        }
+
+       nav a {
+           color: white;
+           text-decoration: none;
+           margin: 18px;
+           font-weight: 600;
+        }
+
+        nav a:hover {
+            color: #a8b4c3;
+        }
+        .sub-nav ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .main-container {
+            max-width: 1200px;
+            margin: 20px auto;
+            display: flex;
+            gap: 25px;
+            padding: 0 20px;
+        }
+
+        .job-list {
+            flex: 2;
+        }
+
+        .job-card-accordion {
+            background: white;
+            border-radius: 12px;
+            margin-bottom: 16px;
+            border: 1px solid #e0e0e0;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .job-card-accordion summary {
+            list-style: none; 
+            cursor: pointer;
+            padding: 24px;
+            display: flex;
+            align-items: flex-start;
+            position: relative;
+        }
+
+        .job-card-accordion summary::-webkit-details-marker {
+            display: none; 
+        }
+
+        .job-card-accordion:hover {
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        .company-logo {
+            width: 50px;
+            height: 50px;
+            background-color: #1a1a1a;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 18px;
+            margin-right: 20px;
+            flex-shrink: 0;
+        }
+
+        .job-info h2 {
+            margin: 0 0 8px 0;
+            font-size: 19px;
+            color: #2d1b9e;
+        }
+
+        .job-info .company-name {
+            font-weight: 600;
+            margin-bottom: 4px;
+            color: #1a1a1a;
+        }
+
+        .job-info .location {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 12px;
+        }
+
+        .job-info .salary-tag {
+            display: inline-flex;
+            align-items: center;
+            background: #f1f3f5;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 14px;
+            color: #444;
+        }
+        .job-content {
+            padding: 0 24px 24px 94px;
+            border-top: 1px solid #f0f0f0;
+            padding-top: 20px;
+            color: #444;
+            line-height: 1.6;
+        }
+
+        .apply-btn-small {
+            background: black;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        .job-card-accordion[open] .arrow-icon {
+            transform: translateY(-50%) rotate(90deg);
+        }
+
+        .arrow-icon {
+            position: absolute;
+            right: 24px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #ccc;
+            font-size: 20px;
+        }
+
+        .sidebar {
+            flex: 1;
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            border: 1px solid #e0e0e0;
+            height: fit-content;
+        }
+
+        .sidebar h3 {
+            margin-top: 0;
+            display: flex;
+            align-items: center;
+            font-size: 17px;
+            gap: 10px;
+        }
+
+        .sidebar h4 {
+            margin: 20px 0 10px 0;
+            font-size: 16px;
+        }
+
+        .sidebar p {
+            font-size: 18px;
+            line-height: 1.5;
+            color: #555;
+        }
+
+        .sidebar ul {
+            padding-left: 22px;
+            font-size: 14px;
+            color: #555;
+        }
+
+    .sidebar li { margin-bottom: 8px; }
+
+    .sidebar b { color: #1a1a1a; }
+    
+  .main-footer {
+            background-color: black;
+            color: #ccc;
+            padding: 60px 40px 20px 40px;
+            margin-top: 50px;
+        }
+
+        .footer-content {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 40px;
+        }
+
+        .footer-section {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .footer-section h4 {
+            color: #a8b4c3;
+            margin-bottom: 20px;
+            font-size: 18px;
+        }
+
+        .footer-section a {
+            display: block;
+            color: #ccc;
+            text-decoration: none;
+            margin-bottom: 12px;
+            font-size: 14px;
+        }
+
+        .footer-section a:hover {
+            color: white;
+            text-decoration: underline;
+        }
+
+        .footer-bottom {
+            width: 100%;
+            text-align: center;
+            border-top: 1px solid #333;
+            margin-top: 40px;
+            padding-top: 20px;
+            font-size: 13px;
+            color: #777;
+        }
+
+        @media (max-width: 768px) {
+            .stats-container {
+                flex-direction: column;
+                margin-top: 20px;
+            }
+            .hero h1 { font-size: 2.2rem; }
+        }
+</style>
+</head>
+<body>
+
+<header>
+    <h1>Jobify</h1>
+    <p>Find opportunities that match your skills</p>
+</header>
+
+<nav>
+   <ul>
+    <a href="index.html">Home</a>
+    <a href="#">Find Jobs</a>
+    <a href="pj.html">Post Job</a>
+    <a href="contact.html">Contact</a>
+</ul>
+</nav>
+
+<div class="main-container">
+    <div class="job-list">
+        
+              
+        <details class="job-card-accordion">
+            <summary>
+                <div class="company-logo" style="background-color: #000; color: #FFD700;">A</div>
+                <div class="job-info">
+                    <h2>Digital Banking Specialist</h2>
+                    <div class="company-name">Awash Bank</div>
+                    <div class="location">Sengatera, Addis Ababa</div>
+                </div>
+                <div class="arrow-icon">❯</div>
+            </summary>
+            <div class="job-content">
+                <p><b>Job Overview:</b> Oversee the implementation of mobile banking features and ensure secure transaction protocols for our digital-first customers.</p>
+                <p><b>Job Requirements:</b></p>
+                <ul>
+                    <li>Degree in Banking, Finance, or IT.</li>
+                    <li>Experience with mobile payment systems.</li>
+                </ul>
+                <p><b>How to Apply:</b> Submit your application through the Awash Bank corporate portal.</p>
+            </div>
+        </details>
+
+        <details class="job-card-accordion">
+            <summary>
+                <div class="company-logo" style="background-color: #8B0000; color: white;">E</div>
+                <div class="job-info">
+                    <h2>Senior Full-Stack Developer</h2>
+                    <div class="company-name">Eagle-Lion System Solutions</div>
+                    <div class="location">Bole, Addis Ababa</div>
+                </div>
+                <div class="arrow-icon">❯</div>
+            </summary>
+            <div class="job-content">
+                <p><b>Job Overview:</b> Lead the development of next-generation payment gateways and scalable architectures within a leading fintech team.</p>
+                <p><b>Job Requirements:</b></p>
+                <ul>
+                    <li>4+ years of professional experience in Full-Stack development.</li>
+                    <li>Expertise in modern JavaScript frameworks and backend integration.</li>
+                </ul>
+                <p><b>How to Apply:</b> Email your GitHub portfolio and resume to talent@eaglelion.et.</p>
+            </div>
+        </details>
+
+        <details class="job-card-accordion">
+            <summary>
+                <div class="company-logo" style="background-color: #2d1b9e; color: white;">S</div>
+                <div class="job-info">
+                    <h2>Front Desk Manager</h2>
+                    <div class="company-name">Skylight Hotel</div>
+                    <div class="location">Airport Road, Addis Ababa</div>
+                </div>
+                <div class="arrow-icon">❯</div>
+            </summary>
+            <div class="job-content">
+                <p><b>Job Overview:</b> Manage guest relations and luxury suite bookings at Ethiopia’s largest hotel, ensuring a world-class experience.</p>
+                <p><b>Job Requirements:</b></p>
+                <ul>
+                    <li>Degree in Hotel Management.</li>
+                    <li>Excellent communication skills and hospitality experience.</li>
+                </ul>
+                <p><b>How to Apply:</b> Drop off your CV at the Skylight Hotel HR office.</p>
+            </div>
+        </details>
+
+        <details class="job-card-accordion">
+            <summary>
+                <div class="company-logo" style="background-color: #FFC0CB; color: #000;">V</div>
+                <div class="job-info">
+                    <h2>E-commerce UI Designer</h2>
+                    <div class="company-name">Veloura Luxury Exports</div>
+                    <div class="location">Kazanchis, Addis Ababa</div>
+                </div>
+                <div class="arrow-icon">❯</div>
+            </summary>
+            <div class="job-content">
+                <p><b>Job Overview:</b> Design elegant web elements for a luxury perfume shop, focusing on minimalist branding and high-end aesthetics.</p>
+                <p><b>Job Requirements:</b></p>
+                <ul>
+                    <li>Portfolio showcasing luxury design aesthetics.</li>
+                    <li>Proficiency in Figma and modern CSS styling.</li>
+                </ul>
+                <p><b>How to Apply:</b> Send your design portfolio link to design@veloura.et.</p>
+            </div>
+        </details>
+
+        <details class="job-card-accordion">
+            <summary>
+                <div class="company-logo" style="background-color: #f1f3f5; color: #D71920;">ET</div>
+                <div class="job-info">
+                    <h2>Logistics Coordinator</h2>
+                    <div class="company-name">Ethiopian Airlines</div>
+                    <div class="location">Bole Cargo Terminal, Addis Ababa</div>
+                </div>
+                <div class="arrow-icon">❯</div>
+            </summary>
+            <div class="job-content">
+                <p><b>Job Overview:</b> Manage international cargo shipments and coordinate ground teams for timely delivery across Africa.</p>
+                <p><b>Job Requirements:</b></p>
+                <ul>
+                    <li>Bachelor’s degree in Logistics or Supply Chain Management.</li>
+                    <li>Knowledge of international shipping regulations.</li>
+                </ul>
+                <p><b>How to Apply:</b> Apply via the Ethiopian Airlines Career Portal.</p>
+            </div>
+        </details>
+
+        <details class="job-card-accordion">
+            <summary>
+                <div class="company-logo" style="background-color: #f1e6ff; color: #8a2be2;">S</div>
+                <div class="job-info">
+                    <h2>Maternal Health Coordinator</h2>
+                    <div class="company-name">Bethzatha General Hospital</div>
+                    <div class="location">Stadium Area, Addis Ababa</div>
+                </div>
+                <div class="arrow-icon">❯</div>
+            </summary>
+            <div class="job-content">
+                <p><b>Job Overview:</b> Coordinate specialized care for expectant mothers within a premium maternity wing.</p>
+                <p><b>Job Requirements:</b></p>
+                <ul>
+                    <li>Degree in Nursing or Public Health.</li>
+                    <li>Compassionate communication and patient advocacy experience.</li>
+                </ul>
+                <p><b>How to Apply:</b> Submit credentials to the HR department at Bethzatha Hospital.</p>
+            </div>
+        </details>
+
+        <details class="job-card-accordion">
+            <summary>
+                <div class="company-logo" style="background-color: #0088ce; color: white;">LR</div>
+                <div class="job-info">
+                    <h2>Rolling Stock Maintenance Lead</h2>
+                    <div class="company-name">Addis Ababa Light Rail (ERC)</div>
+                    <div class="location">Kality Depot, Addis Ababa</div>
+                </div>
+                <div class="arrow-icon">❯</div>
+            </summary>
+            <div class="job-content">
+                <p><b>Job Overview:</b> Oversee the technical maintenance of the city's light rail vehicles to ensure safety and reliability.</p>
+                <p><b>Job Requirements:</b></p>
+                <ul>
+                    <li>Degree in Mechanical or Electrical Engineering.</li>
+                    <li>5+ years of experience in heavy machinery maintenance.</li>
+                </ul>
+                <p><b>How to Apply:</b> Apply in person at the ERC head office.</p>
+            </div>
+        </details>
+
+        <details class="job-card-accordion">
+            <summary>
+                <div class="company-logo" style="background-color: black; color: white;">QB</div>
+                <div class="job-info">
+                    <h2>Quality Assurance Game Tester</h2>
+                    <div class="company-name">Qene Games</div>
+                    <div class="location">Lideta (ICT Village), Addis Ababa</div>
+                </div>
+                <div class="arrow-icon">❯</div>
+            </summary>
+            <div class="job-content">
+                <p><b>Job Overview:</b> Test new mobile titles and provide feedback on gameplay mechanics for Ethiopia’s premier game studio.</p>
+                <p><b>Job Requirements:</b></p>
+                <ul>
+                    <li>Passion for gaming and an eye for technical bugs.</li>
+                    <li>Ability to write clear user experience reports.</li>
+                </ul>
+                <p><b>How to Apply:</b> Send a brief cover letter to jobs@qenegames.com.</p>
+            </div>
+        </details>
+            <details class="job-card-accordion">
+    <summary>
+        <div class="company-logo" style="background-color: #1a1a1a; color: #FFD700;">M</div>
+        <div class="job-info">
+            <h2>Site Engineer</h2>
+            <div class="company-name">Midroc Ethiopia</div>
+            <div class="location">Megenagna, Addis Ababa</div>
+        </div>
+        <div class="arrow-icon">❯</div>
+    </summary>
+    <div class="job-content">
+        <p><b>Job Overview:</b> Oversee large-scale structural projects in the heart of the capital. You will ensure that engineering specifications are met while managing on-site safety and resource allocation for high-end developments.</p>
+        <p><b>Job Requirements:</b></p>
+        <ul>
+            <li>BSc in Civil Engineering or Construction Management.</li>
+            <li>3+ years of experience in site supervision for multi-story buildings.</li>
+            <li>Proficiency in AutoCAD and project scheduling software.</li>
+        </ul>
+        <p><b>How to Apply:</b> Submit your resume and certification copies to the Midroc Construction office near Megenagna Square.</p>
+    </div>
+</details>
+
+<details class="job-card-accordion">
+    <summary>
+        <div class="company-logo" style="background-color: #8B0000; color: white;">B</div>
+        <div class="job-info">
+            <h2>Production Manager</h2>
+            <div class="company-name">BGI Ethiopia</div>
+            <div class="location">Mexico Area, Addis Ababa</div>
+        </div>
+        <div class="arrow-icon">❯</div>
+    </summary>
+    <div class="job-content">
+        <p><b>Job Overview:</b> Lead the production line at one of Ethiopia’s most historic manufacturing facilities. You will be responsible for meeting daily output targets while maintaining the highest international quality standards.</p>
+        <p><b>Job Requirements:</b></p>
+        <ul>
+            <li>Degree in Industrial Engineering, Chemical Engineering, or related field.</li>
+            <li>Strong leadership background in a manufacturing environment.</li>
+            <li>Knowledge of Lean manufacturing and safety protocols.</li>
+        </ul>
+        <p><b>How to Apply:</b> Applications can be dropped off at the BGI Ethiopia HR headquarters or sent via their official recruitment email.</p>
+    </div>
+</details>
+
+<details class="job-card-accordion">
+    <summary>
+        <div class="company-logo" style="background-color: #2d1b9e; color: white;">AU</div>
+        <div class="job-info">
+            <h2>Program Coordinator</h2>
+            <div class="company-name">African Union (AU)</div>
+            <div class="location">Sarbet, Addis Ababa</div>
+        </div>
+        <div class="arrow-icon">❯</div>
+    </summary>
+    <div class="job-content">
+        <p><b>Job Overview:</b> Facilitate regional development programs and coordinate between international stakeholders. This role requires high-level organizational skills to support continental initiatives hosted in the diplomatic capital.</p>
+        <p><b>Job Requirements:</b></p>
+        <ul>
+            <li>Master’s degree in International Relations, Development Studies, or Economics.</li>
+            <li>Excellent report-writing skills and fluency in multiple AU working languages.</li>
+            <li>Minimum of 5 years of experience in international development.</li>
+        </ul>
+        <p><b>How to Apply:</b> Please visit the African Union careers portal to fill out the official P11 form and submit your application.</p>
+    </div>
+</details>
+
+<details class="job-card-accordion">
+    <summary>
+        <div class="company-logo" style="background-color: #FFC0CB; color: #000;">M</div>
+        <div class="job-info">
+            <h2>Brand Strategist</h2>
+            <div class="company-name">Mulmul Design Agency</div>
+            <div class="location">Old Airport, Addis Ababa</div>
+        </div>
+        <div class="arrow-icon">❯</div>
+    </summary>
+    <div class="job-content">
+        <p><b>Job Overview:</b> Develop elegant visual identities and marketing strategies for emerging Ethiopian luxury brands. You will work closely with designers to ensure consistent storytelling across digital and physical platforms.</p>
+        <p><b>Job Requirements:</b></p>
+        <ul>
+            <li>Bachelor's degree in Marketing, Communications, or Fine Arts.</li>
+            <li>Proven experience in building brand guidelines and digital campaigns.</li>
+            <li>A strong eye for "luxury" and "minimalist" aesthetics.</li>
+        </ul>
+        <p><b>How to Apply:</b> Send your portfolio and a brief strategy proposal to <i>hello@mulmul.et</i>.</p>
+    </div>
+</details>
+        </details>
+
+    </div>
+
+    <div class="sidebar">
+        <div class="market-overview" style="margin-bottom: 30px; border-bottom: 1px solid #e0e0e0; padding-bottom: 20px;">
+            <h3>Addis Ababa Job Market</h3>
+            <p>
+                Finding a job in Addis Ababa should be easier than common narratives suggest. Despite global economic shifts, there are indeed diverse opportunities across the capital. In fact, at this very moment, there are thousands of Addis Ababa job openings ready for your application. Instead of waiting for the perfect moment, apply to a position in Ethiopia that secures your seat at the table. As the local economy evolves, you can also explore the growing gig economy and freelance opportunities available through various emerging digital platforms.
+            </p>
+            <p>
+                Whether you are looking to support others in the healthcare, education, or non-profit sectors of Addis Ababa, or are seeking a traditional career ladder in banking, manufacturing, or technology, there is a path for you to elevate your career. From the financial district in Sengatera to the tech hubs in Lideta, opportunities are waiting to match your skills.
+            </p>
+        </div>
+
+        <h3>Employment in Addis Abeba, Ethiopia</h3>
+        
+        <h4>Population</h4>
+        <p>As of 2026, the population of Addis Ababa, Ethiopia's capital and largest city, is estimated to be over <b> 4 million</b>. The median age is <b>19.3 </b>.</p>
+
+        <h4>Cost of Living</h4>
+        <p>the cost of living is estimated to be about <b> 25–40% </b> higher than the national average. The median household income is <b>41,000 ETB per year</b>.</p>
+
+        <h4>Education</h4>
+        <ul>
+            <li>High School Graduate: <b>~20–25%</b></li>
+            <li>Some College: <b>~10–15%</b></li>
+            <li>Bachelor's or Higher Degree: <b>~8–12%</b></li>
+        </ul>
+        <h4>Workforce Participation by Education</h4>
+        <ul>
+            <li>Less than High School: <b> ~60–65%</b></li> 
+            <li>High School Graduate: <b> ~70–75% </b></li>
+            <li>Some College: <b>~75–80%</b></li>
+            <li>Bachelor’s Degree or Greater: <b>~80–85%</b></li>
+        </ul>
+        <h4>Unemployment Rate by Education</h4>
+        <ul>
+            <li>Less than High School: <b>~12–15%</b></li>
+            <li>High School Graduate: <b>~10–12%</b></li>
+            <li>Some College: <b>~8–10%</b></li>
+            <li>Bachelor’s Degree or Greater: <b>~6–8%</b></li>
+        </ul>
+    </div>
+</div>
+ 
+    
+</div>
+<footer class="main-footer">
+    <div class="footer-content">
+        <div class="footer-section">
+            <h4>Jobify</h4>
+            <p>Connecting talent with companies.</p>
+        </div>
+        
+        <div class="footer-section">
+            <h4>Social Media</h4>
+            <a href="#">Instagram</a>
+            <a href="#">X (Twitter)</a>
+            <a href="#">LinkedIn</a>
+        </div>
+
+        <div class="footer-section">
+            <h4>Support</h4>
+            <a href="contact.html">Contact</a>
+            <a href="terms of use.html">Terms of Use</a>
+            <a href="about.html">About us</a>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        &copy; 2026 Jobify Inc. Built for Addis Ababa.
+    </div>
+</footer>
+
+</body>
+</html>
